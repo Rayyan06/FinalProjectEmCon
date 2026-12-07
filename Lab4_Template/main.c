@@ -21,6 +21,7 @@
 
 #include "engr2350_mspm0.h"
 
+
 void GPIOInit();
 void timerInit();
 void readRanger();
@@ -30,8 +31,20 @@ Timers_CompareConfig t8c1cfg; // PWM Outputs
 Timers_TimerConfig t0cfg; // 100 ms Timer
 
 
+enum state {
+    STRAIGHT,
+    TURN_RIGHT,
+    TURN_LEFT,
+    STOP
+};
+
+
+enum state CarState = STOP;
+
+
 bool flag_100ms = 0;
 
+const uint16_t motor_speed_ccr = 120;
 
 
 int main() {    //// Main Function ////
@@ -42,8 +55,26 @@ int main() {    //// Main Function ////
 
     while(1){
         if(flag_100ms){
-
+            
         }
+        
+        switch(CarState) { 
+            case STOP:
+                
+            if (!GPIO_readPins(GPIOB, GPIO_PIN25)) { // BMP 6
+                delay_cycles(320e3); // debounce
+
+                while(!GPIO_readPins(GPIOB, GPIO_PIN25));
+                delay_cycles(320e3);
+
+                // 
+
+
+
+            }
+
+        break;
+
     }   
 }    //// End Main Function ////  
 
@@ -77,6 +108,8 @@ void timerInit(){
     t8c1cfg.invertOutput = false;
     Timers_initCompare(TIMG8,&t8c1cfg);
     Timers_startTimer(TIMG8);
+
+    Timers_setCCRValue(TIMG8, TIMER_CCR_CCR0| TIMER_CCR_CCR1, motor_speed_ccr);
     //// END Copied from Activity 10
 
 
