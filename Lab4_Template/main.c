@@ -107,9 +107,9 @@ uint16_t readRanger(){
 
     I2C_readData(I2C1, 0x70, 0x2, data, 2);
 
-     
+     uint16_t ranger_data = ((data[0] << 8) + data[1])
 
-    return ((data[0] << 8) + data[1]);
+    return ranger_data;
 }
 
 void I2CInit() {
