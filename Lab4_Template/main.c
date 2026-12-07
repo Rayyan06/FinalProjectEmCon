@@ -23,11 +23,14 @@
 
 void GPIOInit();
 void timerInit();
-void readRanger();
+uint16_t readRanger();
+void I2C_init();
 
 Timers_TimerConfig t8cfg; // PWM Timer
 Timers_CompareConfig t8c1cfg; // PWM Outputs
 Timers_TimerConfig t0cfg; // 100 ms Timer
+
+I2C_ControllerConfig I2C_cc;
 
 
 bool flag_100ms = 0;
@@ -97,5 +100,22 @@ void timerInit(){
 void TIMG0_IRQHandler(){
     Timers_getActiveInterrupt(TIMG0);
     flag_100ms = 1;
+}
+
+uint16_t readRanger(){
+    uint8_t data[2];
+
+    I2C_readData(I2C1, 0x70, 0x2, data, 2);
+
+    uint16_t return_value = (data[0] << 8) + data[1];
+}
+
+void I2CInit() {
+    // Initialize I2C1 to operate as a controller
+    I2C_cc.addrMode = I2C_ADDR_MODE_7BIT;
+    I2C_cc.bitRate = 100000; // 100 kb/s
+    I2C_cc.busclkRate = f_BUSCLK;
+
+    I2C_initController(I2C1,  &I2C_cc);
 }
 
