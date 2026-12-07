@@ -27,6 +27,7 @@ void timerInit();
 uint16_t readRanger();
 void I2CInit();
 
+bmp_state[2];
 Timers_TimerConfig t8cfg; // PWM Timer
 Timers_CompareConfig t8c1cfg; // PWM Outputs
 Timers_TimerConfig t0cfg; // 100 ms Timer
@@ -90,6 +91,13 @@ void GPIOInit(){
     GPIO_initDigitalOutput(GPIOB,GPIO_PIN0|GPIO_PIN8|GPIO_PIN15|GPIO_PIN16); // Enable left/right directions + enables
     GPIO_setPins(GPIOB,GPIO_PIN15|GPIO_PIN16); //// MODIFIED: Enable motors
     GPIO_clearPins(GPIOB,GPIO_PIN0|GPIO_PIN8); // Set to forward
+
+    GPIO_initDigitalInput(GPIOA, BMPA1);
+    GPIO_initDigitalOutput(GPIOB, BMPB6);
+
+    GPIO_setInternalResistor(GPIOA, BMPA1, GPIO_PULL_UP);
+    GPIO_setInternalResistor(GPIOB, BMPB6, GPIO_PULL_UP);
+
 
     // Enable the PWM outputs for TIMG8_C0/C1 
     GPIO_initPeripheralFunction(GPIOB,GPIO_PIN6|GPIO_PIN7,5); // function 5 for both, cooresponds to GPIO_PA6_PF_TIMG8_C0 and GPIO_PA7_PF_TIMG8_C1, respectively
@@ -159,5 +167,11 @@ void I2CInit() {
     I2C_cc.busclkRate = f_BUSCLK;
 
     I2C_initController(I2C1,  &I2C_cc);
+}
+
+
+void poll_bump(){
+    bmp_state[0] = !GPIO_readPins(GPIOA, BMPA1);
+    bmp_state[1] = !GPIO_readPins(GPIOB, BMPB6);
 }
 
