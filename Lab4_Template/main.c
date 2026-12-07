@@ -46,7 +46,6 @@ enum state {
 
 enum state CarState = STOP;
 
-
 bool flag_100ms = 0;
 
 const uint16_t motor_speed_ccr = 120;
@@ -65,7 +64,6 @@ int main() {    //// Main Function ////
             printf("Ranger reads: %d\n", readRanger());
         }
         
-
         /*
         switch(CarState) { 
             case STOP:
@@ -145,10 +143,10 @@ void TIMG0_IRQHandler(){
 
 uint16_t readRanger(){
     delay_cycles(25e5); //Should be about 80ms
+    
     uint8_t data[2];
 
     I2C_readData(I2C1, 0x70, 0x2, data, 2);
-
     uint16_t ranger_data = ((data[0] << 8) + data[1]);
 
     return ranger_data;

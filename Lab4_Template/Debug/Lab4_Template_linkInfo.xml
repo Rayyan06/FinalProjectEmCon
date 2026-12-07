@@ -3,7 +3,7 @@
    <banner>TI ARM Clang Linker Unix v4.0.2.LTS</banner>
    <copyright>Copyright (c) 1996-2018 Texas Instruments Incorporated</copyright>
    <command_line>/home/rayyan/ti/ti_cgt_arm_llvm_4.0.2.LTS/bin/tiarmlnk -I/home/rayyan/ti/ti_cgt_arm_llvm_4.0.2.LTS/lib -o Lab4_Template.out -mLab4_Template.map --heap_size=0x800 -i/home/rayyan/ti/mspm0_sdk_2_11_00_07/source -i/home/rayyan/Documents/Embedded_Control/FinalProjectEmCon/Lab4_Template -i/home/rayyan/ti/ti_cgt_arm_llvm_4.0.2.LTS/lib --diag_wrap=off --display_error_number --warn_sections --xml_link_info=Lab4_Template_linkInfo.xml --rom_model ./main.o ./src/engr2350_analog.o ./src/engr2350_gpio.o ./src/engr2350_i2c.o ./src/engr2350_mspm0.o ./src/engr2350_timers.o ./src/startup_mspm0g350x_ticlang.o ../src/mspm0g3507.cmd -l/home/rayyan/ti/mspm0_sdk_2_11_00_07/source/ti/driverlib/lib/ticlang/m0p/mspm0g1x0x_g3x0x/driverlib.a -llibc.a --start-group -llibc++.a -llibc++abi.a -llibc.a -llibsys.a -llibsysbm.a -llibclang_rt.builtins.a -llibclang_rt.profile.a --end-group --cg_opt_level=0</command_line>
-   <link_time>0x6b16df35</link_time>
+   <link_time>0x6b16e021</link_time>
    <link_errors>0x0</link_errors>
    <output_file>/home/rayyan/Documents/Embedded_Control/FinalProjectEmCon/Lab4_Template/Debug/Lab4_Template.out</output_file>
    <entry_point>
