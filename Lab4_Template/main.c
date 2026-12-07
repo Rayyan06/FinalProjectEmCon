@@ -24,11 +24,16 @@
 
 void GPIOInit();
 void timerInit();
-void readRanger();
+uint16_t readRanger();
+void I2C_init();
 
 Timers_TimerConfig t8cfg; // PWM Timer
 Timers_CompareConfig t8c1cfg; // PWM Outputs
 Timers_TimerConfig t0cfg; // 100 ms Timer
+
+I2C_ControllerConfig I2C_cc;
+
+#define f_BUSCLK 32e6;
 
 
 enum state {
@@ -48,16 +53,20 @@ const uint16_t motor_speed_ccr = 120;
 
 
 int main() {    //// Main Function ////
-  
+    
+    
     sysInit();
     GPIOInit();
     timerInit();
+    I2C_init();
 
     while(1){
         if(flag_100ms){
             
         }
         
+
+        /*
         switch(CarState) { 
             case STOP:
                 
@@ -74,7 +83,9 @@ int main() {    //// Main Function ////
             }
 
         break;
+        */
 
+        printf("Ranger reads: %d\n", readRanger());
     }   
 }    //// End Main Function ////  
 
@@ -92,6 +103,10 @@ void GPIOInit(){
     // Enable the Encoder inputs to TIMG6_C0/C1
     GPIO_initPeripheralFunction(GPIOB,GPIO_PIN10|GPIO_PIN11,5); // function 5 for both, cooresponds to GPIO_PB10_PF_TIMG6_C0 and GPIO_PB11_PF_TIM6_C1, respectively
     //// END Copied from Lab 3
+
+    //SCL is provided by PA15 and SDA by PA16
+    GPIO_initPeripheralFunction(GPIOA, GPIO_PIN15 | GPIO_PIN16, 4);
+    GPIO_setOpenDrain(GPIOA, GPIO_PIN15 | GPIO_PIN16);
 }
 
 void timerInit(){
@@ -130,5 +145,25 @@ void timerInit(){
 void TIMG0_IRQHandler(){
     Timers_getActiveInterrupt(TIMG0);
     flag_100ms = 1;
+}
+
+uint16_t readRanger(){
+    delay_cycles(25e5); //Should be about 80ms
+    uint8_t data[2];
+
+    I2C_readData(I2C1, 0x70, 0x2, data, 2);
+
+     uint16_t ranger_data = ((data[0] << 8) + data[1])
+
+    return ranger_data;
+}
+
+void I2CInit() {
+    // Initialize I2C1 to operate as a controller
+    I2C_cc.addrMode = I2C_ADDR_MODE_7BIT;
+    I2C_cc.bitRate = 100000; // 100 kb/s
+    I2C_cc.busclkRate = f_BUSCLK;
+
+    I2C_initController(I2C1,  &I2C_cc);
 }
 
