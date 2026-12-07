@@ -25,7 +25,7 @@
 void GPIOInit();
 void timerInit();
 uint16_t readRanger();
-void I2C_init();
+void I2CInit();
 
 Timers_TimerConfig t8cfg; // PWM Timer
 Timers_CompareConfig t8c1cfg; // PWM Outputs
@@ -33,7 +33,7 @@ Timers_TimerConfig t0cfg; // 100 ms Timer
 
 I2C_ControllerConfig I2C_cc;
 
-#define f_BUSCLK 32e6;
+#define f_BUSCLK 32e6
 
 
 enum state {
@@ -58,11 +58,11 @@ int main() {    //// Main Function ////
     sysInit();
     GPIOInit();
     timerInit();
-    I2C_init();
+    I2CInit();
 
     while(1){
         if(flag_100ms){
-            
+            printf("Ranger reads: %d\n", readRanger());
         }
         
 
@@ -78,14 +78,10 @@ int main() {    //// Main Function ////
 
                 // 
 
-
-
             }
 
         break;
         */
-
-        printf("Ranger reads: %d\n", readRanger());
     }   
 }    //// End Main Function ////  
 
@@ -153,7 +149,7 @@ uint16_t readRanger(){
 
     I2C_readData(I2C1, 0x70, 0x2, data, 2);
 
-     uint16_t ranger_data = ((data[0] << 8) + data[1])
+    uint16_t ranger_data = ((data[0] << 8) + data[1]);
 
     return ranger_data;
 }
