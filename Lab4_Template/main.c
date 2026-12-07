@@ -32,6 +32,8 @@ Timers_TimerConfig t0cfg; // 100 ms Timer
 
 I2C_ControllerConfig I2C_cc;
 
+#define f_BUSCLK 32e6;
+
 
 bool flag_100ms = 0;
 
@@ -39,10 +41,11 @@ bool flag_100ms = 0;
 
 int main() {    //// Main Function ////
     
-    I2C_init();
+    
     sysInit();
     GPIOInit();
     timerInit();
+    I2C_init();
 
     while(1){
         printf("Ranger reads: %d\n", readRanger());
@@ -63,6 +66,10 @@ void GPIOInit(){
     // Enable the Encoder inputs to TIMG6_C0/C1
     GPIO_initPeripheralFunction(GPIOB,GPIO_PIN10|GPIO_PIN11,5); // function 5 for both, cooresponds to GPIO_PB10_PF_TIMG6_C0 and GPIO_PB11_PF_TIM6_C1, respectively
     //// END Copied from Lab 3
+
+    //SCL is provided by PA15 and SDA by PA16
+    GPIO_initPeripheralFunction(GPIOA, GPIO_PIN15 | GPIO_PIN16, 4);
+    GPIO_setOpenDrain(GPIOA, GPIO_PIN15 | GPIO_PIN16);
 }
 
 void timerInit(){
