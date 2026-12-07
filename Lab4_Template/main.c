@@ -38,15 +38,14 @@ bool flag_100ms = 0;
 
 
 int main() {    //// Main Function ////
-  
+    
+    I2C_init();
     sysInit();
     GPIOInit();
     timerInit();
 
     while(1){
-        if(flag_100ms){
-
-        }
+        printf("Ranger reads: %d\n", readRanger());
     }   
 }    //// End Main Function ////  
 
@@ -103,6 +102,7 @@ void TIMG0_IRQHandler(){
 }
 
 uint16_t readRanger(){
+    delay_cycles(25e5); //Should be about 80ms
     uint8_t data[2];
 
     I2C_readData(I2C1, 0x70, 0x2, data, 2);
