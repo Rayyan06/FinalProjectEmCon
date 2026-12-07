@@ -23,22 +23,12 @@
 
 void GPIOInit();
 void timerInit();
+void readRanger();
 
 Timers_TimerConfig t8cfg; // PWM Timer
 Timers_CompareConfig t8c1cfg; // PWM Outputs
-Timers_TimerConfig t6cfg; // Encoder Timer
-Timers_CaptureConfig t6c1cfg; // Encoder Inputs
 Timers_TimerConfig t0cfg; // 100 ms Timer
 
-// START Variables copied from Lab 3
-uint32_t enc_total_events_L,enc_total_events_R;
-int32_t enc_counts_track_L,enc_counts_track_R;
-int32_t enc_counts_L,enc_counts_R;
-uint8_t enc_flag_L,enc_flag_R;
-uint32_t enc_counts_sum_L,enc_counts_sum_R; // Use to sum for averaging
-uint8_t enc_events_sum_L,enc_events_sum_R; // Used to track averaging
-uint32_t enc_counts_avg_L,enc_counts_avg_R; // enc_counts average over 6 iterations
-// END Variables copied from Lab 3
 
 bool flag_100ms = 0;
 
@@ -57,15 +47,12 @@ int main() {    //// Main Function ////
     }   
 }    //// End Main Function ////  
 
-void ADCInit(){
-    // Add your ADC initialization code here
-    // Don't forget the GPIO Analog Alternative Functions (may work without them, however...)
-}
+
 
 void GPIOInit(){
     //// START Copied from Lab 3
     GPIO_initDigitalOutput(GPIOB,GPIO_PIN0|GPIO_PIN8|GPIO_PIN15|GPIO_PIN16); // Enable left/right directions + enables
-    GPIO_clearPins(GPIOB,GPIO_PIN15|GPIO_PIN16); //// MODIFIED: Disable motors
+    GPIO_setPins(GPIOB,GPIO_PIN15|GPIO_PIN16); //// MODIFIED: Enable motors
     GPIO_clearPins(GPIOB,GPIO_PIN0|GPIO_PIN8); // Set to forward
 
     // Enable the PWM outputs for TIMG8_C0/C1 
@@ -86,28 +73,12 @@ void timerInit(){
     Timers_initTimer(TIMG8,&t8cfg); 
     t8c1cfg.ccrn = TIMER_CCR_CCR0|TIMER_CCR_CCR1;
     t8c1cfg.action = TIMER_CCR_ACTION_ZERO_SET | TIMER_CCR_ACTION_UPCOMPARE_CLEAR; // lots of options here. If in DOWN mode, should be _DOWNCOMPARE_
-    t8c1cfg.value = 0; // MODIFIED: default to stopped
+    t8c1cfg.value = 1; // MODIFIED: default to stopped
     t8c1cfg.invertOutput = false;
     Timers_initCompare(TIMG8,&t8c1cfg);
     Timers_startTimer(TIMG8);
     //// END Copied from Activity 10
 
-    //// START Copied from Activity 11, Encoders
-    t6cfg.mode = TIMER_MODE_PERIODIC_UP; // UP or DOWN
-    t6cfg.clksrc = TIMER_CLOCK_BUSCLK;
-    t6cfg.clkdivratio = TIMER_CLOCK_DIVIDE_1;
-    t6cfg.clkprescale = 0;
-    t6cfg.period = 65535;
-    Timers_initTimer(TIMG6,&t6cfg); 
-    t6c1cfg.ccrn = TIMER_CCR_CCR0|TIMER_CCR_CCR1;
-    t6c1cfg.edge = TIMER_CCR_EDGE_FALL; // fall or rise
-    t6c1cfg.inputSel = TIMER_CCR_INPUT_CCPn;
-    t6c1cfg.invertInput = false;
-    Timers_initCapture(TIMG6,&t6c1cfg);
-    Timers_enableInterrupt(TIMG6,TIMER_INTSRC_ZERO|TIMER_INTSRC_CCR0_UP|TIMER_INTSRC_CCR1_UP);
-    NVIC_EnableIRQ(TIMG6_INT_IRQn);
-    Timers_startTimer(TIMG6);
-    //// END Copied from Activity 11
 
     // 100ms timer
     t0cfg.mode = TIMER_MODE_PERIODIC_UP; // UP or DOWN
@@ -122,65 +93,9 @@ void timerInit(){
 
 }
 
-//// Encoder ISR: Function copied from Activity 11.
-//// Significant modifications made, some marked with //++ (start) //-- (end) comments
-//// Original variables changed to be {original_name}_L to denote left wheel
-void TIMG6_IRQHandler(){
-    uint32_t ints = Timers_getPendingInterrupts(TIMG6);
-    if(ints & TIMER_INTSRC_ZERO){ // Interrupt for timer reset
-        Timers_clearInterrupt(TIMG6,TIMER_INTSRC_ZERO);
-        enc_counts_track_L += 65536;
-        if(enc_counts_track_L >= 2e6){
-            enc_counts_track_L = 2e6;
-            enc_counts_R = 2e6;
-        }
-        enc_counts_track_R += 65536;
-        if(enc_counts_track_R >= 2e6){
-            enc_counts_track_R = 2e6;
-            enc_counts_R = 2e6;
-        }
-    }
-    if(ints & TIMER_INTSRC_CCR0_UP){ // Tracking Left Wheel
-        Timers_clearInterrupt(TIMG6,TIMER_INTSRC_CCR0_UP);
-        enc_total_events_L++;
-        uint16_t ccr_val = Timers_getCCRValue(TIMG6,TIMER_CCR_CCR0);
-        enc_counts_L = enc_counts_track_L + ccr_val;
-        enc_counts_track_L = -ccr_val;
-        enc_flag_L = 1;
-
-        //++
-        enc_counts_sum_L += enc_counts_L;
-        enc_events_sum_L++;
-        if(enc_events_sum_L == 6){
-            enc_counts_avg_L = enc_counts_sum_L/6;
-            enc_events_sum_L = 0;
-            enc_counts_sum_L = 0;
-            // No Control scheme in here for Lab 4, put in main loop
-        }
-        //--
-    }
-    //++ copied version of above -- Tracking Right Wheel
-    if(ints & TIMER_INTSRC_CCR1_UP){
-        Timers_clearInterrupt(TIMG6,TIMER_INTSRC_CCR1_UP);
-        enc_total_events_R++;
-        uint16_t ccr_val = Timers_getCCRValue(TIMG6,TIMER_CCR_CCR1);
-        enc_counts_R = enc_counts_track_R + ccr_val;
-        enc_counts_track_R = -ccr_val;
-        enc_flag_R = 1;
-
-        enc_counts_sum_R += enc_counts_R;
-        enc_events_sum_R++;
-        if(enc_events_sum_R == 6){
-            enc_counts_avg_R = enc_counts_sum_R/6;
-            enc_events_sum_R = 0;
-            enc_counts_sum_R = 0;
-        }
-    }
-    //--
-}
-
 // 100 ms Timer ISR
 void TIMG0_IRQHandler(){
     Timers_getActiveInterrupt(TIMG0);
     flag_100ms = 1;
 }
+
