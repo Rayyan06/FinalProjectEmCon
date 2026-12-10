@@ -80,7 +80,7 @@ int main() {    //// Main Function ////
                 
                 ++numDistances;
                 distanceSum += readRanger();
-                printf("distance: %d\r\n", distance);
+                // printf("distance: %d\r\n", distance);
                 
             }
 
@@ -113,7 +113,7 @@ int main() {    //// Main Function ////
                     }
                     
                     if (distance > DISTANCE_THRESHOLD) {
-                        printf("Distance: %d\r\n", distance);
+                        // printf("Distance: %d\r\n", distance);
                         startDrivingStraight();
                         break;
                     }
@@ -166,7 +166,7 @@ int main() {    //// Main Function ////
                     
                     
                     if (distance < DISTANCE_THRESHOLD ) {
-                        printf("Distance: %d\r\n", distance);
+                        // printf("Distance: %d\r\n", distance);
                         turnLeft();
                         break;
                     }
@@ -322,6 +322,9 @@ void readBumpers() {
         while(!GPIO_readPins(GPIOA, BMPA1));
         delay_cycles(320e3);
         
+        printf("BMP1 Pressed\r\n");
+
+        
         bumper_1_flag = 1;
     } else {
         bumper_1_flag = 0;
@@ -329,6 +332,7 @@ void readBumpers() {
     
     if (!GPIO_readPins(GPIOB, BMPB3)) {
         delay_cycles(320e3); // debounce
+        printf("BMP3 Pressed\r\n");
 
         bumper_3_flag = 1;
     } else {
@@ -337,6 +341,9 @@ void readBumpers() {
     
     if (!GPIO_readPins(GPIOB, BMPB4)) {
         delay_cycles(320e3); // debounce
+        
+        printf("BMP4 Pressed\r\n");
+
 
         bumper_4_flag = 1;
     } else {
@@ -345,7 +352,7 @@ void readBumpers() {
 
     if (!GPIO_readPins(GPIOB, BMPB5)) {
         delay_cycles(320e3); // debounce
-
+        printf("BMP5 Pressed!\r\n");
         bumper_5_flag = 1;
     } else {
         bumper_5_flag = 0;  
@@ -354,6 +361,8 @@ void readBumpers() {
     if (!GPIO_readPins(GPIOB, BMPB6)) {
         delay_cycles(320e3); // debounce
         // Do not wait for it to release
+
+        printf("BMP6 Pressed\r\n");
         
         bumper_6_flag = 1;
     } else {

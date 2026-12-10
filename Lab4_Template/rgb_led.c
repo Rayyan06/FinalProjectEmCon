@@ -9,7 +9,7 @@ void initRGBLED() {
 }
 
 void setRGBLED(uint8_t which_led) {
-    printf("Setting RGB LED colors[%d]=%d\r\n", which_led, colors[which_led]);
+    // printf("Setting RGB LED colors[%d]=%d\r\n", which_led, colors[which_led]);
     clearRGBLED();
     GPIO_setPins(GPIOB, colors[which_led]);
 }
