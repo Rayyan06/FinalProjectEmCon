@@ -78,8 +78,6 @@ int main() {    //// Main Function ////
                 
                 ++numDistances;
                 distanceSum += readRanger();
-
-                printf("Distance Sum: %d\r\n", distanceSum);
                 
             }
 
@@ -151,7 +149,7 @@ int main() {    //// Main Function ////
                         num_100ms_resets = 0;
                     }
                     
-                    if (distance < DISTANCE_THRESHOLD && ) {
+                    if (distance < DISTANCE_THRESHOLD ) {
                         printf("Distance: %d\r\n", distance);
                         turnLeft();
                     }
@@ -241,7 +239,7 @@ void startDrivingStraight() {
 
     // Set both motors forward
     setMotorDirection(&leftMotor, MOTOR_DIR_FORWARD);
-    setMotorDirection(&rightMotor, MOTOR_DIR_BACKWARD);
+    setMotorDirection(&rightMotor, MOTOR_DIR_FORWARD);
 
     setRGBLED(GREEN);
 }
