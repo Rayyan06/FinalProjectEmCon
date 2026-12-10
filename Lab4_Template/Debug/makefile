@@ -9,6 +9,9 @@ GEN_CMDS__FLAG :=
 
 ORDERED_OBJS += \
 "./main.o" \
+"./motor.o" \
+"./ranger.o" \
+"./rgb_led.o" \
 "./src/engr2350_analog.o" \
 "./src/engr2350_gpio.o" \
 "./src/engr2350_i2c.o" \
@@ -141,8 +144,8 @@ Lab4_Template.out: $(OBJS) $(CMD_SRCS) $(GEN_CMDS)
 # Other Targets
 clean:
 	-$(RM) $(EXE_OUTPUTS__QUOTED)
-	-$(RM) "main.o" "src/engr2350_analog.o" "src/engr2350_gpio.o" "src/engr2350_i2c.o" "src/engr2350_mspm0.o" "src/engr2350_timers.o" "src/startup_mspm0g350x_ticlang.o" 
-	-$(RM) "main.d" "src/engr2350_analog.d" "src/engr2350_gpio.d" "src/engr2350_i2c.d" "src/engr2350_mspm0.d" "src/engr2350_timers.d" "src/startup_mspm0g350x_ticlang.d" 
+	-$(RM) "main.o" "motor.o" "ranger.o" "rgb_led.o" "src/engr2350_analog.o" "src/engr2350_gpio.o" "src/engr2350_i2c.o" "src/engr2350_mspm0.o" "src/engr2350_timers.o" "src/startup_mspm0g350x_ticlang.o" 
+	-$(RM) "main.d" "motor.d" "ranger.d" "rgb_led.d" "src/engr2350_analog.d" "src/engr2350_gpio.d" "src/engr2350_i2c.d" "src/engr2350_mspm0.d" "src/engr2350_timers.d" "src/startup_mspm0g350x_ticlang.d" 
 	-@echo ' '
 
 .PHONY: all clean dependents

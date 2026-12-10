@@ -88,7 +88,8 @@ main.o: ../main.c \
  /home/rayyan/Documents/Embedded_Control/FinalProjectEmCon/Lab4_Template/inc/engr2350_pfmap.h \
  /home/rayyan/Documents/Embedded_Control/FinalProjectEmCon/Lab4_Template/inc/engr2350_timers.h \
  /home/rayyan/Documents/Embedded_Control/FinalProjectEmCon/Lab4_Template/inc/engr2350_analog.h \
- /home/rayyan/Documents/Embedded_Control/FinalProjectEmCon/Lab4_Template/inc/engr2350_i2c.h
+ /home/rayyan/Documents/Embedded_Control/FinalProjectEmCon/Lab4_Template/inc/engr2350_i2c.h \
+ ../main.h ../motor.h ../ranger.h ../rgb_led.h
 /home/rayyan/Documents/Embedded_Control/FinalProjectEmCon/Lab4_Template/inc/engr2350_mspm0.h:
 /home/rayyan/ti/mspm0_sdk_2_11_00_07/source/ti/devices/msp/msp.h:
 /home/rayyan/ti/mspm0_sdk_2_11_00_07/source/ti/devices/DeviceFamily.h:
@@ -177,3 +178,7 @@ main.o: ../main.c \
 /home/rayyan/Documents/Embedded_Control/FinalProjectEmCon/Lab4_Template/inc/engr2350_timers.h:
 /home/rayyan/Documents/Embedded_Control/FinalProjectEmCon/Lab4_Template/inc/engr2350_analog.h:
 /home/rayyan/Documents/Embedded_Control/FinalProjectEmCon/Lab4_Template/inc/engr2350_i2c.h:
+../main.h:
+../motor.h:
+../ranger.h:
+../rgb_led.h:

@@ -33,5 +33,20 @@
       "directory" : "/home/rayyan/Documents/Embedded_Control/FinalProjectEmCon/Lab4_Template/Debug",
       "command"   : "clang++ -I\"/home/rayyan/Documents/Embedded_Control/FinalProjectEmCon/Lab4_Template/inc\" -I\"/home/rayyan/Documents/Embedded_Control/FinalProjectEmCon/Lab4_Template\" -I\"/home/rayyan/ti/mspm0_sdk_2_11_00_07/source/third_party/CMSIS/Core/Include\" -I\"/home/rayyan/ti/mspm0_sdk_2_11_00_07/source\" -D__MSPM0G3507__ -isystem\"/home/rayyan/ti/ti_cgt_arm_llvm_4.0.2.LTS/include/armv7em-ti-none-eabihf/c++/v1\" -isystem\"/home/rayyan/ti/ti_cgt_arm_llvm_4.0.2.LTS/include/c++/v1\" -isystem\"/home/rayyan/ti/ti_cgt_arm_llvm_4.0.2.LTS/lib/clang/18/include\" -isystem\"/home/rayyan/ti/ti_cgt_arm_llvm_4.0.2.LTS/include/c\" -xc",
       "file"      : "/home/rayyan/Documents/Embedded_Control/FinalProjectEmCon/Lab4_Template/src/startup_mspm0g350x_ticlang.c"
+   },
+   {
+      "directory" : "/home/rayyan/Documents/Embedded_Control/FinalProjectEmCon/Lab4_Template/Debug",
+      "command"   : "clang++ -I\"/home/rayyan/Documents/Embedded_Control/FinalProjectEmCon/Lab4_Template/inc\" -I\"/home/rayyan/Documents/Embedded_Control/FinalProjectEmCon/Lab4_Template\" -I\"/home/rayyan/ti/mspm0_sdk_2_11_00_07/source/third_party/CMSIS/Core/Include\" -I\"/home/rayyan/ti/mspm0_sdk_2_11_00_07/source\" -D__MSPM0G3507__ -isystem\"/home/rayyan/ti/ti_cgt_arm_llvm_4.0.2.LTS/include/armv7em-ti-none-eabihf/c++/v1\" -isystem\"/home/rayyan/ti/ti_cgt_arm_llvm_4.0.2.LTS/include/c++/v1\" -isystem\"/home/rayyan/ti/ti_cgt_arm_llvm_4.0.2.LTS/lib/clang/18/include\" -isystem\"/home/rayyan/ti/ti_cgt_arm_llvm_4.0.2.LTS/include/c\" -xc",
+      "file"      : "/home/rayyan/Documents/Embedded_Control/FinalProjectEmCon/Lab4_Template/motor.c"
+   },
+   {
+      "directory" : "/home/rayyan/Documents/Embedded_Control/FinalProjectEmCon/Lab4_Template/Debug",
+      "command"   : "clang++ -I\"/home/rayyan/Documents/Embedded_Control/FinalProjectEmCon/Lab4_Template/inc\" -I\"/home/rayyan/Documents/Embedded_Control/FinalProjectEmCon/Lab4_Template\" -I\"/home/rayyan/ti/mspm0_sdk_2_11_00_07/source/third_party/CMSIS/Core/Include\" -I\"/home/rayyan/ti/mspm0_sdk_2_11_00_07/source\" -D__MSPM0G3507__ -isystem\"/home/rayyan/ti/ti_cgt_arm_llvm_4.0.2.LTS/include/armv7em-ti-none-eabihf/c++/v1\" -isystem\"/home/rayyan/ti/ti_cgt_arm_llvm_4.0.2.LTS/include/c++/v1\" -isystem\"/home/rayyan/ti/ti_cgt_arm_llvm_4.0.2.LTS/lib/clang/18/include\" -isystem\"/home/rayyan/ti/ti_cgt_arm_llvm_4.0.2.LTS/include/c\" -xc",
+      "file"      : "/home/rayyan/Documents/Embedded_Control/FinalProjectEmCon/Lab4_Template/ranger.c"
+   },
+   {
+      "directory" : "/home/rayyan/Documents/Embedded_Control/FinalProjectEmCon/Lab4_Template/Debug",
+      "command"   : "clang++ -I\"/home/rayyan/Documents/Embedded_Control/FinalProjectEmCon/Lab4_Template/inc\" -I\"/home/rayyan/Documents/Embedded_Control/FinalProjectEmCon/Lab4_Template\" -I\"/home/rayyan/ti/mspm0_sdk_2_11_00_07/source/third_party/CMSIS/Core/Include\" -I\"/home/rayyan/ti/mspm0_sdk_2_11_00_07/source\" -D__MSPM0G3507__ -isystem\"/home/rayyan/ti/ti_cgt_arm_llvm_4.0.2.LTS/include/armv7em-ti-none-eabihf/c++/v1\" -isystem\"/home/rayyan/ti/ti_cgt_arm_llvm_4.0.2.LTS/include/c++/v1\" -isystem\"/home/rayyan/ti/ti_cgt_arm_llvm_4.0.2.LTS/lib/clang/18/include\" -isystem\"/home/rayyan/ti/ti_cgt_arm_llvm_4.0.2.LTS/include/c\" -xc",
+      "file"      : "/home/rayyan/Documents/Embedded_Control/FinalProjectEmCon/Lab4_Template/rgb_led.c"
    }
 ]

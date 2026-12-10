@@ -1,4 +1,7 @@
 "./main.o"
+"./motor.o"
+"./ranger.o"
+"./rgb_led.o"
 "./src/engr2350_analog.o"
 "./src/engr2350_gpio.o"
 "./src/engr2350_i2c.o"
