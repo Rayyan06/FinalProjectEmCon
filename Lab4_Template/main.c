@@ -276,7 +276,7 @@ void reverseLeft() {
 
     setMotorDirection(&leftMotor, MOTOR_DIR_BACKWARD);
     
-    setRGBLED(PURPLE);
+    setRGBLED(RED);
 }
 
 void readBumpers() {
