@@ -33,10 +33,12 @@ uint8_t flag_100ms = 0;
 uint8_t bumper_1_flag = 0;
 uint8_t bumper_3_flag = 0;
 uint8_t bumper_4_flag = 0;
+uint8_t bumper_5_flag = 0;
 uint8_t bumper_6_flag = 0;
 
 uint8_t num_100ms_resets = 0;
 
+uint8_t made_right_turn_without_bumping = 0;
 // Use moving average (n = 5) for distances
 uint16_t distance;
 uint16_t distanceSum = 0;
@@ -78,6 +80,7 @@ int main() {    //// Main Function ////
                 
                 ++numDistances;
                 distanceSum += readRanger();
+                printf("distance: %d\r\n", distance);
                 
             }
 
@@ -125,7 +128,7 @@ int main() {    //// Main Function ////
                     ++num_100ms_resets;
 
                     if (num_100ms_resets > TIME_TO_TURN) {
-                        num_100ms_resets = 0;
+                        made_right_turn_without_bumping = 1; // finished right turn
                         startDrivingStraight();
                     }
                 
@@ -143,24 +146,44 @@ int main() {    //// Main Function ////
                     if (bumper_6_flag) {
                         // do not reset bumper flag!                        
                         reverseLeft();
+                        num_100ms_resets = 0;
                         break;
                     }
 
                     ++num_100ms_resets;
 
+                    // Only turn right if it did NOT already make a right turn without bumping
                     if (num_100ms_resets > TIME_BETWEEN_RIGHT_CHECKS) {
-                        turnRight();
+                        if (!made_right_turn_without_bumping) {
+                            turnRight();
+                        } else {
+                            made_right_turn_without_bumping = 0;
+                        }
                         
                         num_100ms_resets = 0;
+                        break;
                     }
+                    
                     
                     if (distance < DISTANCE_THRESHOLD ) {
                         printf("Distance: %d\r\n", distance);
                         turnLeft();
+                        break;
+                    }
+
+                    // If the first conditions fails, we have a backup
+                    if (bumper_3_flag || bumper_4_flag || bumper_5_flag) {
+                        bumper_3_flag = 0;
+                        bumper_4_flag = 0;
+                        bumper_5_flag = 0;
+
+                        printf("Reversing left\r\n");
+
+                        reverseLeft();
+                        break;
                     }
                     
                 
-            
                     break;
                 case REVERSE_LEFT:
                     printf("LeftReverse\r\n");
@@ -168,7 +191,7 @@ int main() {    //// Main Function ////
                     if (!bumper_6_flag) {
                         // wait a bit to exit
                         
-                        delay_cycles(16e6);
+                        delay_cycles(2e6);
                         startDrivingStraight();
                         break;
                     }
@@ -188,10 +211,18 @@ void GPIOInit(){
     // Enable bumpers
     GPIO_initDigitalInput(GPIOA, BMPA1);
     GPIO_initDigitalInput(GPIOB, BMPB6);
+    GPIO_initDigitalInput(GPIOB, BMPB3);
+    GPIO_initDigitalInput(GPIOB, BMPB4);
+    GPIO_initDigitalInput(GPIOB, BMPB5);
+
 
     // Configure as pullups
     GPIO_setInternalResistor(GPIOA, BMPA1, GPIO_PULL_UP);
     GPIO_setInternalResistor(GPIOB, BMPB6, GPIO_PULL_UP);
+    GPIO_setInternalResistor(GPIOB, BMPB3, GPIO_PULL_UP);
+    GPIO_setInternalResistor(GPIOB, BMPB4, GPIO_PULL_UP);    
+    GPIO_setInternalResistor(GPIOB, BMPB5, GPIO_PULL_UP);
+
 
     // Enable the PWM outputs for TIMG8_C0/C1 
     GPIO_initPeripheralFunction(GPIOB,GPIO_PIN6 | GPIO_PIN7,5); // function 5 for both, cooresponds to GPIO_PA6_PF_TIMG8_C0 and GPIO_PA7_PF_TIMG8_C1, respectively
@@ -296,11 +327,33 @@ void readBumpers() {
         bumper_1_flag = 0;
     }
     
+    if (!GPIO_readPins(GPIOB, BMPB3)) {
+        delay_cycles(320e3); // debounce
+
+        bumper_3_flag = 1;
+    } else {
+        bumper_3_flag = 0;  
+    }
+    
+    if (!GPIO_readPins(GPIOB, BMPB4)) {
+        delay_cycles(320e3); // debounce
+
+        bumper_4_flag = 1;
+    } else {
+        bumper_4_flag = 0;  
+    }
+
+    if (!GPIO_readPins(GPIOB, BMPB5)) {
+        delay_cycles(320e3); // debounce
+
+        bumper_5_flag = 1;
+    } else {
+        bumper_5_flag = 0;  
+    }
 
     if (!GPIO_readPins(GPIOB, BMPB6)) {
         delay_cycles(320e3); // debounce
-        // Do not wait for it to release!
-
+        // Do not wait for it to release
         
         bumper_6_flag = 1;
     } else {
