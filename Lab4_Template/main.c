@@ -122,7 +122,12 @@ int main() {    //// Main Function ////
                         reverseLeft();
                         break;
                     }
+                    ++num_100ms_resets;
 
+                    if (num_100ms_resets > TIME_TO_TURN) {
+                        num_100ms_resets = 0;
+                        startDrivingStraight();
+                    }
                 
                     
                     break;
@@ -162,7 +167,8 @@ int main() {    //// Main Function ////
                     // Once bumper 6 is no longer pressed
                     if (!bumper_6_flag) {
                         // wait a bit to exit
-                        delay_cycles(32e6);
+                        
+                        delay_cycles(16e6);
                         startDrivingStraight();
                         break;
                     }
@@ -276,7 +282,7 @@ void reverseLeft() {
 
     setMotorDirection(&leftMotor, MOTOR_DIR_BACKWARD);
     
-    setRGBLED(RED);
+    setRGBLED(PURPLE);
 }
 
 void readBumpers() {

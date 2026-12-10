@@ -1,7 +1,7 @@
 #include "engr2350_mspm0.h"
 #include "rgb_led.h"
 
-uint32_t colors[] = {RED, GREEN, BLUE};
+uint32_t colors[6] = {RED_LED, GREEN_LED, BLUE_LED, RED_LED | BLUE_LED, RED_LED | GREEN_LED, GREEN_LED | BLUE_LED};
 
 void initRGBLED() {
     printf("Initialize RGB LED\r\n");

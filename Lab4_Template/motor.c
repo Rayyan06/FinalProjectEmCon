@@ -47,8 +47,8 @@ void initMotorsPWMTimer() {
     Timers_startTimer(TIMG8);
 
     // Set both motor speed to desired
-    Timers_setCCRValue(TIMG8, TIMER_CCR_CCR0, MOTOR_SPEED_CCR);
-    Timers_setCCRValue(TIMG8, TIMER_CCR_CCR1, MOTOR_SPEED_CCR);
+    Timers_setCCRValue(TIMG8, TIMER_CCR_CCR0, MOTOR_SPEED_CCR - 25);
+    Timers_setCCRValue(TIMG8, TIMER_CCR_CCR1, MOTOR_SPEED_CCR + 25);
 }
 
 
